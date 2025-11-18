@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Place Your Order - UniqueF.</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="form-style.css" />
+
+    <script>
+      function validateForm() {
+        let name = document.myform.name.value;
+        let address = document.myform.address.value;
+        let email = document.myform.email.value;
+
+        if (!name) {
+          alert("Name cannot be blank");
+          return false;
+        }
+        if (!address) {
+          alert("Address cannot be blank");
+          return false;
+        }
+        let at = email.indexOf("@");
+        let dot = email.lastIndexOf(".");
+        if (at < 1 || dot < at + 2 || dot + 2 >= email.length) {
+          alert("Please enter a valid email address");
+          return false;
+        }
+
+        // Basic check for at least one item selected
+        const items = ["chairs", "beds", "sofas", "swing", "lapdesk"];
+        const isAnyItemSelected = items.some(
+          (item) => document.myform[item].checked
+        );
+
+        if (!isAnyItemSelected) {
+          alert("Please select at least one furniture item to order.");
+          return false;
+        }
+
+        return true;
+      }
+    </script>
+  </head>
+  <body>
+    <div class="form-container">
+      <div class="header">
+        <i class="bx bxs-shopping-bag"></i>
+        <h1>Place Your **Order**</h1>
+        <p>Fill out your details and customize your furniture selection.</p>
+      </div>
+
+      <form
+        name="myform"
+        method="POST"
+        action="datastore.php"
+        onsubmit="return validateForm()"
+      >
+        <div class="form-section">
+          <h2><i class="bx bxs-user-detail"></i> Contact & Delivery Info</h2>
+          <label for="name">Full Name <span style="color: red">*</span></label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your full name"
+            required
+          />
+
+          <label for="address"
+            >Delivery Address <span style="color: red">*</span></label
+          >
+          <input
+            type="text"
+            id="address"
+            name="address"
+            placeholder="Street, City, Zip Code"
+            required
+          />
+
+          <label for="email"
+            >Email Address <span style="color: red">*</span></label
+          >
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            required
+          />
+        </div>
+
+        <div class="form-section">
+          <h2><i class="bx bxs-couch"></i> Select Your Furniture</h2>
+
+          <div class="item-group">
+            <input type="checkbox" id="chairs_check" name="chairs" />
+            <label for="chairs_check" class="item-name">Chairs</label>
+            <div class="item-options">
+              <label>Color:</label>
+              <select name="chairs_color" class="color-select">
+                <option value="">Select</option>
+                <option value="green">green</option>
+                <option value="blue">Blue</option>
+                <option value="white">White</option>
+                <option value="yellow">yellow</option>
+                <option value="black">black</option>
+              </select>
+              <label>Qty:</label>
+              <input
+                type="number"
+                name="chairs_qty"
+                min="0"
+                value="0"
+                class="qty-input"
+              />
+            </div>
+          </div>
+
+          <hr />
+
+          <div class="item-group">
+            <input type="checkbox" id="beds_check" name="beds" />
+            <label for="beds_check" class="item-name">Beds</label>
+            <div class="item-options">
+              <label>Color:</label>
+              <select name="beds_color" class="color-select">
+                <option value="">Select</option>
+                <option value="">Select</option>
+                <option value="green">green</option>
+                <option value="blue">Blue</option>
+                <option value="white">White</option>
+                <option value="yellow">yellow</option>
+                <option value="black">black</option>
+              </select>
+              <label>Qty:</label>
+              <input
+                type="number"
+                name="beds_qty"
+                min="0"
+                value="0"
+                class="qty-input"
+              />
+            </div>
+          </div>
+
+          <hr />
+
+          <div class="item-group">
+            <input type="checkbox" id="sofas_check" name="sofas" />
+            <label for="sofas_check" class="item-name">Sofas</label>
+            <div class="item-options">
+              <label>Color:</label>
+              <select name="sofas_color" class="color-select">
+                <option value="">Select</option>
+                <option value="green">green</option>
+                <option value="blue">Blue</option>
+                <option value="white">White</option>
+                <option value="yellow">yellow</option>
+                <option value="black">black</option>
+              </select>
+              <label>Qty:</label>
+              <input
+                type="number"
+                name="sofas_qty"
+                min="0"
+                value="0"
+                class="qty-input"
+              />
+            </div>
+          </div>
+
+          <hr />
+
+          <div class="item-group">
+            <input type="checkbox" id="swing_check" name="swing" />
+            <label for="swing_check" class="item-name">Swing Chairs</label>
+            <div class="item-options">
+              <label>Color:</label>
+              <select name="swing_color" class="color-select">
+                <option value="">Select</option>
+                <option value="">Select</option>
+                <option value="green">green</option>
+                <option value="blue">Blue</option>
+                <option value="white">White</option>
+                <option value="yellow">yellow</option>
+                <option value="black">black</option>
+              </select>
+              <label>Qty:</label>
+              <input
+                type="number"
+                name="swing_qty"
+                min="0"
+                value="0"
+                class="qty-input"
+              />
+            </div>
+          </div>
+
+          <hr />
+
+          <div class="item-group">
+            <input type="checkbox" id="lapdesk_check" name="lapdesk" />
+            <label for="lapdesk_check" class="item-name">Lapdesk Table</label>
+            <div class="item-options">
+              <label>Color:</label>
+              <select name="lapdesk_color" class="color-select">
+                <option value="">Select</option>
+                <option value="">Select</option>
+                <option value="green">green</option>
+                <option value="blue">Blue</option>
+                <option value="white">White</option>
+                <option value="yellow">yellow</option>
+                <option value="black">black</option>
+              </select>
+              <label>Qty:</label>
+              <input
+                type="number"
+                name="lapdesk_qty"
+                min="0"
+                value="0"
+                class="qty-input"
+              />
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          <i class="bx bxs-truck"></i> Confirm Order & Deliver
+        </button>
+      </form>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,244 @@
+/* General Reset and Setup */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f5f5f5; /* Light background for contrast */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Aligns content to the top */
+  padding: 40px 20px;
+}
+
+/* Form Container */
+.form-container {
+  background: #fff;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 34, 68, 0.1); /* Branded shadow color */
+  max-width: 750px;
+  width: 100%;
+}
+
+/* Header Styling */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #ff6600; /* Primary color separator */
+}
+
+.header h1 {
+  font-size: 28px;
+  color: #002244;
+  margin-top: 5px;
+}
+
+.header h1 span {
+  color: #ff6600;
+}
+
+.header i {
+  font-size: 36px;
+  color: #ff6600;
+}
+
+.header p {
+  color: #666;
+  font-size: 14px;
+}
+
+/* Section Grouping */
+.form-section {
+  margin-bottom: 30px;
+  padding: 20px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+}
+
+.form-section h2 {
+  font-size: 20px;
+  color: #002244;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.form-section h2 i {
+  color: #002244;
+}
+
+/* Input Styles */
+label {
+  display: block;
+  font-weight: 600;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  color: #002244;
+  font-size: 14px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid #dcdcdc;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  font-size: 15px;
+}
+
+input:focus,
+select:focus {
+  border-color: #ff6600;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.1);
+}
+
+/* Item Grouping for Furniture Selection */
+.item-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+}
+
+.item-group input[type="checkbox"] {
+  /* Hide the default checkbox */
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #002244;
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0; /* Prevents checkbox from shrinking */
+}
+
+/* Custom Checkbox checked state */
+.item-group input[type="checkbox"]:checked {
+  background-color: #ff6600;
+  border-color: #ff6600;
+}
+
+.item-group input[type="checkbox"]:checked::after {
+  content: "\2713"; /* Checkmark symbol */
+  font-size: 14px;
+  color: #fff;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.item-name {
+  font-weight: 600;
+  color: #002244;
+  flex-grow: 1; /* Allows item name to take up available space */
+  margin: 0 !important; /* Override default label margin */
+}
+
+.item-options {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.item-options label {
+  font-weight: 400;
+  margin: 0;
+  white-space: nowrap; /* Keep labels on one line */
+}
+
+.color-select,
+.qty-input {
+  width: 120px; /* Specific width for better alignment */
+  padding: 8px;
+  font-size: 14px;
+  display: inline;
+}
+
+.qty-input {
+  width: 60px;
+  text-align: center;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 5px 0;
+}
+
+/* Submit Button */
+.submit-btn {
+  width: 100%;
+  padding: 15px;
+  margin-top: 30px;
+  background: #ff6600;
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.1s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.submit-btn:hover {
+  background: #ff6600; /* Orange hover effect */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(255, 102, 0, 0.4);
+}
+
+.submit-btn i {
+  font-size: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .form-container {
+    padding: 25px;
+  }
+  .item-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 15px 0;
+  }
+
+  .item-group input[type="checkbox"] {
+    margin-right: 0;
+  }
+
+  .item-options {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .color-select,
+  .qty-input {
+    flex-grow: 1;
+    width: auto;
+  }
+
+  .item-name {
+    margin-left: 30px; /* Indent the name a bit */
+  }
+
+  .header h1 {
+    font-size: 24px;
+  }
+}
